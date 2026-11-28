@@ -1,8 +1,29 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
+
+const STORAGE_KEY = 'task-board.tasks';
+
+// localStorage からタスクを読み込む。壊れたデータや使用不可の環境では空配列を返す。
+function loadTasks() {
+  try {
+    const saved = JSON.parse(localStorage.getItem(STORAGE_KEY));
+    return Array.isArray(saved) ? saved : [];
+  } catch {
+    return [];
+  }
+}
 
 export default function App() {
-  const [tasks, setTasks] = useState([]);
+  const [tasks, setTasks] = useState(loadTasks);
   const [text, setText] = useState('');
+
+  // タスクが変わるたびに保存する
+  useEffect(() => {
+    try {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(tasks));
+    } catch {
+      // プライベートモードや容量超過で保存できない場合は無視する
+    }
+  }, [tasks]);
 
   const addTask = (e) => {
     e.preventDefault();
