@@ -9,9 +9,18 @@
 
 ## 技術スタック
 
-- React 18（JavaScript / JSX）
-- Vite 5（ビルド・開発サーバー）
-- パッケージマネージャ: npm
+| 分類 | 使用技術 |
+| --- | --- |
+| UIライブラリ | React 18.3（関数コンポーネント + Hooks） |
+| 言語 | JavaScript（JSX）。TypeScript は未使用 |
+| ビルドツール | Vite 5.4 + `@vitejs/plugin-react` |
+| スタイル | 素の CSS（`src/App.css`）。CSS フレームワークは未使用 |
+| データ保存 | ブラウザの localStorage（キー: `task-board.tasks`） |
+| パッケージマネージャ | npm |
+| CI / デプロイ | GitHub Actions → GitHub Pages |
+
+- 外部の状態管理ライブラリやルーターは使っていない。状態は `useState` で管理する。
+- 依存パッケージを追加する場合は、必要性をユーザーに確認してから追加する。
 
 ## ディレクトリ構成
 
@@ -26,10 +35,13 @@
 - 開発サーバー起動: `npm run dev`
 - ビルド: `npm run build`（プッシュ前に通ることを確認する）
 
-## デプロイ（GitHub Pages）
+## デプロイ先
+
+https://muller-ruby.github.io/task-board2/
+
+### デプロイの仕組み
 
 - `main` へのプッシュで `.github/workflows/deploy.yml` が動き、GitHub Pages に自動デプロイされる。
-- 公開URL: https://muller-ruby.github.io/task-board2/
 - `vite.config.js` の `base` はリポジトリ名（`/task-board2/`）に合わせている。リポジトリ名を変えたらここも変更する。
 
 ## Git運用ルール
@@ -65,4 +77,24 @@ git push
 
 ## コーディング規約
 
-<!-- 決定次第追記する（例: インデント、命名規則、フォーマッタ設定） -->
+### コンポーネントの命名規約
+
+| 対象 | 規約 | 例 |
+| --- | --- | --- |
+| コンポーネント名 | PascalCase | `App`, `TaskItem`, `AddTaskForm` |
+| コンポーネントのファイル | コンポーネント名と同じ PascalCase + `.jsx`（1ファイル1コンポーネント） | `App.jsx`, `TaskItem.jsx` |
+| コンポーネント専用の CSS | コンポーネント名と同じ PascalCase + `.css` | `App.css` |
+| JSX を含まない JS ファイル | camelCase + `.js` | `storage.js` |
+| 関数・変数 | camelCase | `loadTasks`, `remaining` |
+| イベント処理関数（コンポーネント内） | 動詞 + 対象 | `addTask`, `toggleTask`, `deleteTask` |
+| props で渡すイベント処理関数 | `on` + 動詞 / 名詞 | `onToggle`, `onDelete` |
+| state | 名詞と、その `set` + 名詞 | `tasks` / `setTasks` |
+| 真偽値 | 状態を表す形容詞・過去分詞、または `is` / `has` + 名詞 | `done`, `isEditing` |
+| カスタムフック | `use` + 名詞 | `useTasks` |
+| 定数 | UPPER_SNAKE_CASE | `STORAGE_KEY` |
+| CSS クラス名 | kebab-case | `task-list`, `add-form`, `visually-hidden` |
+| 状態を表す CSS クラス | 短い形容詞をベースのクラスに併記する | `task done` |
+
+- コンポーネントは関数コンポーネントで書き、`export default` で公開する。
+- 画面に表示する文言は日本語にする。
+- `src/` 直下のファイルが増えてきたら、`src/components/` にコンポーネントを分ける。
