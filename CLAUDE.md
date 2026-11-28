@@ -26,6 +26,12 @@
 - 開発サーバー起動: `npm run dev`
 - ビルド: `npm run build`（プッシュ前に通ることを確認する）
 
+## デプロイ（GitHub Pages）
+
+- `main` へのプッシュで `.github/workflows/deploy.yml` が動き、GitHub Pages に自動デプロイされる。
+- 公開URL: https://muller-ruby.github.io/task-board2/
+- `vite.config.js` の `base` はリポジトリ名（`/task-board2/`）に合わせている。リポジトリ名を変えたらここも変更する。
+
 ## Git運用ルール
 
 ### 基本方針
